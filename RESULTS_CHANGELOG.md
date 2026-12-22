@@ -1,6 +1,6 @@
 # Release notes
 
-- **v1.1.0-oe (December 2026):** adds the noise-injection check, the appendix noise panel, the script for the concept figure and the script that recomputes the data-range table. No earlier result file changed.
+- **v1.1.0-oe (December 2026):** adds the noise-injection check, the appendix noise panel and the script for the concept figure. No earlier result file changed.
 - **v1.0.0-oe (November 2026):** first release.
 
 # Results changelog: main v2.2 → corrected benchmark (protocol v3.0)
