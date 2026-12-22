@@ -1,12 +1,12 @@
-# Uncertainty quantification for multi-step ship motion forecasting under an operating-condition shift
+# Comparing uncertainty quantification methods for multi-step ship motion forecasting under an operating-condition shift
 
-Code, configuration, split manifests and analysis outputs for the benchmark in
+Code, configuration, split manifests and analysis outputs for the comparison in
 
-> V. M. Asan, M. Kõrgesaar, K. Tabri, F. Roshan. *A controlled benchmark of uncertainty quantification for multi-step ship motion forecasting under an operating-condition shift.* Submitted to Ocean Engineering.
+> V. M. Asan, M. Kõrgesaar, K. Tabri, F. Roshan. *Comparing uncertainty quantification methods for multi-step ship motion forecasting under an operating-condition shift.* Submitted to Ocean Engineering.
 
-The benchmark compares seven point forecasters (persistence, ridge, linear model trained by SGD, MLP, LSTM, GRU, TCN) and four interval constructions on the public DaRUS patrol-vessel dataset. The constructions are absolute-residual split conformal (AR-SCP) and conformal intervals normalised by a deep-ensemble (EN-SCP), MC-dropout (DN-SCP) or Gaussian (GN-SCP) spread. Forecasts cover 30 s of five manoeuvring states (u, v, p, r, φ) from a 30-s history of 11 input channels. Coverage is evaluated in distribution (30 recordings) and under a shift to faster, harder-steered operation (29 recordings), with whole held-out recordings for calibration and recording-level bootstrap intervals.
+The study compares seven point forecasters (persistence, ridge, linear model trained by SGD, MLP, LSTM, GRU, TCN) and four interval constructions on the public DaRUS patrol-vessel dataset. The constructions are absolute-residual split conformal (AR-SCP) and conformal intervals normalised by a deep-ensemble (EN-SCP), MC-dropout (DN-SCP) or Gaussian (GN-SCP) spread. Forecasts cover 30 s of five manoeuvring states (u, v, p, r, φ) from a 30-s history of 11 input channels. Coverage is evaluated in distribution (30 recordings) and under a shift to higher speed and more variable steering (29 recordings), with whole held-out recordings for calibration and recording-level bootstrap intervals.
 
-The per-window evaluation outputs (sufficient statistics for every coverage, width and bootstrap number in the paper) are archived on Zenodo: [doi:10.5281/zenodo.24326234](https://doi.org/10.5281/zenodo.24326234).
+The per-window evaluation outputs (sufficient statistics for every coverage, width and bootstrap number in the paper) are archived on Zenodo: [doi:10.5281/zenodo.24326233](https://doi.org/10.5281/zenodo.24326233) (all versions).
 
 ## Data
 
@@ -24,7 +24,7 @@ data/processed/darus/
 
 that is, the `processed/<split>/` folders of the deposit without the `processed` level. The loader reads `.csv` and `.tab` files; the calibration recordings are listed by name (`.csv`) in `experiments/manifests/split_manifest.csv` and in the configs.
 
-Note: the surge and sway velocities of all training recordings carry additive white noise of about 0.10 m/s, and those of 17 OOD recordings about 0.31 m/s, whereas the validation and ID test recordings carry none. The noise is present in the deposited files and is not described in the dataset documentation. `scripts/check_measurement_noise.py` reproduces the check.
+Note: the surge and sway velocities of all training recordings carry added white noise of about 0.10 m/s, and those of 17 OOD recordings about 0.31 m/s, whereas the validation and ID test recordings carry none. The noise is present in the deposited files and is not described in the dataset documentation. `scripts/check_measurement_noise.py` reproduces the check.
 
 ## Environment
 
@@ -55,14 +55,20 @@ All commands run from the repository root with `PYTHONPATH=.`.
    python -m src.analysis.report_pub --eval_root experiments/eval/v3 --out experiments/analysis/v3/report_pub
    ```
 4. **Post hoc analyses** (each script states its protocol in the docstring; outputs are already in `experiments/analysis/v3/`):
-   - `scripts/check_measurement_noise.py`, `scripts/noise_group_coverage.py`: measurement noise and coverage by noise group
+   - `scripts/check_measurement_noise.py`, `scripts/noise_group_coverage.py`: added noise and coverage by noise group
    - `scripts/posthoc_clean_calibration.py`, `scripts/summarise_clean_calibration.py`: recalibration on the clean validation recordings
+   - `scripts/posthoc_noise_injection.py`: ID-test coverage after adding noise at the calibration level to the test targets
    - `scripts/per_split_scale_errors.py`: errors on each split's own scale
    - `scripts/posthoc_novelty_normaliser.py`: non-learned novelty normaliser (NV-SCP)
    - `scripts/posthoc_mc_passes.py`: stability of the MC-dropout spread with the number of passes
    - `scripts/posthoc_v5.py`, `scripts/posthoc_v5_backbones.py`: width-matched contrasts and additional backbones
 
-   The post hoc scripts read `predictions_<split>.npz`, which are not in the Zenodo archive because of their size (about 12 GB); they are regenerated by step 2 or available from the authors on request.
+5. **Figures and data checks** (new in v1.1.0-oe):
+   - `experiments/concept_figure.py`: data panels of the concept figure (Fig. 1)
+   - `scripts/noise_panel_figure.py`: a noisy and a clean recording side by side (appendix)
+   - `scripts/validate_supervisor_assets.py`: recomputation of the data-range table and of the values behind the shift and over-coverage figures
+
+   The post hoc scripts and the concept figure read `predictions_<split>.npz`, which are not in the Zenodo archive because of their size (about 12 GB); they are regenerated by step 2 or available from the authors on request.
 
 ## Repository layout
 

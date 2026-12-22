@@ -1,0 +1,14 @@
+{
+ "tag": "lstm_single_rep0",
+ "window_id": 60283,
+ "recording": "20190805-102951.csv",
+ "start_row": 69,
+ "channel": "phi",
+ "step": 15,
+ "q": 0.013158319517970085,
+ "coverage_of_q_on_cal": 0.9000564652738566,
+ "n_cal_windows": 31878,
+ "n_id": 30,
+ "n_ood": 29,
+ "font": "Nimbus Sans"
+}
